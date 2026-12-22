@@ -16,6 +16,12 @@
 |---|---|
 | [typora-dark](themes/typora-dark/) | 基于 [mermehr/trilium-typora-theme](https://github.com/mermehr/trilium-typora-theme) 适配 0.108.1 的 Typora 风格深色主题 |
 
+## 已收录的脚本
+
+| 脚本 | 说明 |
+|---|---|
+| [random-note](scripts/frontend/random-note/) | 「随机一篇」Script Launcher：可配范围 / 排除范围 / 类型 / 标签 / 避免重复 |
+
 ## 目录
 
 | 目录 | 用途 |
