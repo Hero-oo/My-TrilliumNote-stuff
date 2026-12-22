@@ -1,0 +1,17 @@
+/*
+ * my-theme — TriliumNext 0.108.x
+ *
+ * 在 Trilium 中：新建 Code 笔记（语言 CSS）→ 粘贴 → 加标签
+ *   #appTheme=my-theme
+ *   #appThemeBase=next
+ * → 刷新 → 选项 → 外观 → 应用主题
+ *
+ * 基于 Next 的主题，用 #trilium-app 覆盖变量。
+ */
+
+#trilium-app {
+    /* 示例：只改配色时取消注释并按需修改 */
+    /* --main-background-color: #1e1e2e; */
+    /* --main-text-color: #cdd6f4; */
+    /* --link-color: #89b4fa; */
+}

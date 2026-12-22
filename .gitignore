@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# editors / tooling
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+
+# Trilium databases and secrets — never commit
+*.db
+*.db-shm
+*.db-wal
+document.db*
+.env
+
+# scratch
+tmp/
+*.tmp
