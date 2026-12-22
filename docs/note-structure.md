@@ -15,7 +15,6 @@ root
 ├─ 30 资源
 │   ├─ 原始文档
 │   ├─ 文献笔记
-│   ├─ Excalidraw 工具
 │   ├─ IPsec / 网络 / 防火墙产品 等旧 text 笔记
 │   ├─ 几个 webView 笔记 / Typora Dark
 │   └─ 回顾模板
@@ -62,6 +61,7 @@ root
 - 来源：`~/Library/Mobile Documents/com~apple~CloudDocs/Note`；已拆入上面的结构，原 `Obsidian` 容器已删除。
 - 298 篇 Markdown、14 个目录节点、85 个图片附件、9 个 image note、6 个 file note。
 - 3 个 Excalidraw + 2 个 `.canvas` 转为 Trilium Canvas（共 5 个）；两处 Excalidraw 嵌入修成 Include Note。
+- 原 Obsidian Excalidraw 插件文件夹（`Auto Layout` / `Mindmap Builder` 两个脚本、图标、`local-library.excalidrawlib`）在 Trilium 里不可用，已从 `30 资源` 删除；原文件仍在 vault。
 - 3 篇与现有内容重复的笔记未导入：`Prompt 提示词`（并入现有 `提示词 Prompt` 的链接）、`提示词注入`、`veth-pair`。
 - 5 个 `.base` 按用户要求不迁移。
 - `HUAWEI USG6000 USG9500N.chm`（180 MB）无法经同步服务（会 502），已从 Trilium 移出；`30 资源/原始文档` 里保留一条同名提示笔记，指向原 iCloud 文件。
