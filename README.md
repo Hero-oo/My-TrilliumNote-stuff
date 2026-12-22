@@ -10,6 +10,12 @@
 > Trilium 没有插件市场，也不会从 Git 仓库自动安装东西。这里的每个主题或插件，
 > 本质上都是一条带特定标签的 Trilium 笔记；本仓库只是保存源码、模板和可导入的导出包。
 
+## 已收录
+
+| 主题 | 说明 |
+|---|---|
+| [typora-dark](themes/typora-dark/) | 基于 [mermehr/trilium-typora-theme](https://github.com/mermehr/trilium-typora-theme) 适配 0.108.1 的 Typora 风格深色主题 |
+
 ## 目录
 
 | 目录 | 用途 |

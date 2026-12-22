@@ -1,0 +1,349 @@
+/* ==========================================================================
+ * Typora Dark — adapted for TriliumNext 0.108.1
+ *
+ * Upstream: https://github.com/mermehr/trilium-typora-theme
+ * Original: Copyright (c) 2025 mermehr — MIT (see LICENSE in this folder)
+ * Adaptation: Hero-oo, 2026-12-22
+ *
+ * Install in Trilium:
+ *   - Code note, language CSS
+ *   - labels: #appTheme=typora-dark   #appThemeBase=next-dark
+ *
+ * 0.108.1 changes from the upstream CSS:
+ *   - uses #trilium-app (recommended over :root for Next-based themes)
+ *   - maps removed --button-* / --detail-* variables to current Next tokens
+ *   - adds next variables for tabs, scrollbars, launcher and background effects
+ *   - replaces old CodeMirror / ribbon selectors with the current equivalents
+ *   - does NOT override font family or base font size: those are managed by
+ *     Options -> Appearance -> Fonts (overrideThemeFonts)
+ * ========================================================================== */
+
+#trilium-app {
+    --theme-style: dark;
+
+    /* === Colors: Typora dark palette (GitHub Dark based) === */
+    --main-background-color: #0d1117;
+    --main-text-color: #f0f6fc;
+    --main-border-color: #30363d;
+
+    --left-pane-background-color: #161b22;
+    --left-pane-text-color: #f0f6fc;
+    --left-pane-icon-color: #8b949e;
+    --left-pane-item-hover-background: #1b222d;
+    --left-pane-item-selected-background: rgba(88, 166, 255, 0.15);
+    --left-pane-item-selected-color: #ffffff;
+
+    --accented-background-color: #161b22;
+    --more-accented-background-color: #1f6feb;
+
+    --menu-background-color: #161b22;
+    --menu-background-color-no-backdrop: #161b22;
+    --menu-text-color: #f0f6fc;
+
+    --modal-background-color: #161b22;
+    --modal-backdrop-color: rgba(0, 0, 0, 0.4);
+
+    /* 0.108 command buttons (replaces deprecated --button-* / --primary-button-*) */
+    --cmd-button-background-color: #21262d;
+    --cmd-button-text-color: #f0f6fc;
+    --cmd-button-hover-background-color: #30363d;
+    --cmd-button-hover-text-color: #ffffff;
+    --cmd-button-icon-color: #f0f6fc;
+    --cmd-button-shadow-color: transparent;
+    --button-text-color: #f0f6fc;
+    --button-group-background-color: #161b22;
+    --button-group-active-button-background-color: #30363d;
+    --button-group-active-button-color: #ffffff;
+
+    --muted-text-color: #8b949e;
+    --input-background-color: #0d1117;
+    --input-text-color: #c9d1d9;
+
+    --hover-item-background-color: rgba(33, 139, 255, 0.12);
+    --hover-item-text-color: #f0f6fc;
+    --active-item-background-color: rgba(33, 139, 255, 0.25);
+    --active-item-text-color: #ffffff;
+
+    --active-tab-background-color: #0d1117;
+    --active-tab-hover-background-color: #0d1117;
+    --active-tab-text-color: #f0f6fc;
+    --active-tab-shadow: none;
+    --active-tab-dragging-shadow: none;
+    --inactive-tab-background-color: #161b22;
+    --inactive-tab-text-color: #8b949e;
+    --inactive-tab-hover-background-color: #1b222d;
+    --tab-background-color: #161b22;
+
+    --scrollbar-thumb-color: rgba(240, 246, 252, 0.12);
+    --scrollbar-thumb-hover-color: rgba(240, 246, 252, 0.2);
+    --scrollbar-background-color: transparent;
+    --scrollbar-border-color: #30363d;
+
+    --tooltip-background-color: #161b22;
+    --link-color: #58a6ff;
+    --inline-code-background-color: rgba(240, 246, 252, 0.08);
+    --inline-code-border-color: transparent;
+    --code-block-box-shadow: none;
+
+    --mermaid-theme: dark;
+    --ck-color-code-block-label-background: #161b22;
+
+    /* === Launcher pane === */
+    --launcher-pane-text-color: #d6d2d2;
+    --launcher-pane-vert-background-color: #12161b;
+    --launcher-pane-vert-text-color: #d6d2d2;
+    --launcher-pane-vert-button-hover-color: #ffffff;
+    --launcher-pane-vert-button-hover-background: rgba(255, 255, 255, 0.06);
+    --launcher-pane-vert-button-hover-shadow: 0 0 6px rgba(88, 166, 255, 0.4);
+    --launcher-pane-horiz-background-color: #12161b;
+    --launcher-pane-horiz-text-color: #d6d2d2;
+
+    /* === Right pane / background-effects tint ===
+     * backgroundEffects is enabled in this document; keep the flat GitHub dark
+     * look by replacing the translucent backdrop values with solid colors.
+     */
+    --right-pane-background-color: #161b22;
+    --right-pane-heading-color: #8b949e;
+
+    --window-background-color-bgfx: #0d1117;
+    --center-pane-vert-layout-background-color-bgfx: #0d1117;
+    --center-pane-horiz-layout-background-color-bgfx: #0d1117;
+    --right-pane-background-color-bgfx: #161b22;
+    --launcher-pane-vert-background-color-bgfx: #12161b;
+    --launcher-pane-horiz-background-color-bgfx: #12161b;
+
+    /* Fonts and font sizes are intentionally not set here.
+     * TriliumNext reads them from Options -> Appearance -> Fonts
+     * (overrideThemeFonts / mainFontFamily / detailFontSize / ...). */
+}
+
+/* ===== Base structure ===== */
+body,
+#center-pane,
+#right-pane {
+    background-color: var(--main-background-color) !important;
+    color: var(--main-text-color) !important;
+}
+
+/* ===== Left pane / tree ===== */
+#left-pane,
+#note-tree,
+.tree-actions {
+    background-color: var(--left-pane-background-color) !important;
+    color: var(--left-pane-text-color) !important;
+}
+
+span.fancytree-node:hover {
+    background-color: #1b222d !important;
+}
+span.fancytree-active {
+    background-color: rgba(88, 166, 255, 0.15) !important;
+}
+span.fancytree-active .fancytree-title {
+    color: #fff !important;
+    font-weight: 500 !important;
+}
+span.fancytree-custom-icon {
+    color: #58a6ff !important;
+    background: none;
+}
+
+/* ===== Launcher pane ===== */
+#launcher-pane {
+    background-color: #12161b !important;
+    color: var(--launcher-pane-text-color) !important;
+}
+
+/* flat idle state for all launcher buttons/icons */
+#launcher-pane button,
+#launcher-pane .icon-action,
+#launcher-pane .launcher-button,
+#launcher-pane .button-widget,
+#launcher-pane .global-menu-button {
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--launcher-pane-text-color) !important;
+    border-radius: 6px !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+/* hover effect */
+#launcher-pane button:hover,
+#launcher-pane .icon-action:hover,
+#launcher-pane .launcher-button:hover,
+#launcher-pane .button-widget:hover,
+#launcher-pane .global-menu-button:hover {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 0 6px rgba(88, 166, 255, 0.4) !important;
+    color: #ffffff !important;
+}
+
+/* if launcher has SVG icons, keep them visible */
+#launcher-pane .global-menu-button img,
+#launcher-pane .global-menu-button svg {
+    filter: invert(0.85);
+}
+#launcher-pane .global-menu-button:hover img,
+#launcher-pane .global-menu-button:hover svg {
+    filter: invert(1);
+}
+
+/* ===== Right / attributes pane ===== */
+#right-pane {
+    background-color: #161b22 !important;
+    border-left: 1px solid #30363d !important;
+}
+
+/* ===== Editor ===== */
+.ck-content,
+.note-detail,
+.note-content,
+#note-detail {
+    background-color: #0d1117 !important;
+    color: #f0f6fc !important;
+    line-height: 1.65 !important;
+    font-family: var(--detail-font-family);
+}
+
+/* Headings */
+.ck-content h1, .note-content h1 {
+    font-size: 2.4rem !important;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(240, 246, 252, 0.05);
+    padding-bottom: .35rem;
+    margin-top: 1.2rem;
+}
+.ck-content h2, .note-content h2 {
+    font-size: 2rem !important;
+    font-weight: 500;
+    margin-top: 1rem;
+}
+.ck-content h3, .note-content h3 {
+    font-size: 1.6rem !important;
+    margin-top: .9rem;
+}
+.ck-content p, .note-content p {
+    color: #c9d1d9 !important;
+    margin: .45rem 0 .35rem;
+}
+
+/* Blockquotes */
+.ck-content blockquote,
+.note-content blockquote {
+    border-left: 4px solid rgba(88, 166, 255, .4);
+    background: rgba(13, 17, 23, .3);
+    color: #c9d1d9;
+    padding: .6rem 1rem;
+    margin: 1rem 0;
+}
+
+/* Code notes: 0.108 uses CodeMirror 6 (.cm-*), not the old .CodeMirror */
+body .cm-editor {
+    background: #0d1117 !important;
+    color: #e6edf3 !important;
+    filter: none !important;
+}
+.cm-editor .cm-gutters {
+    background: #0d1117 !important;
+    border-right: 1px solid #30363d !important;
+}
+.cm-editor .cm-cursor,
+.cm-editor .cm-dropCursor {
+    border-left-color: #58a6ff !important;
+}
+.cm-editor .cm-activeLine {
+    background-color: rgba(240, 246, 252, 0.04) !important;
+}
+
+/* Code blocks / inline code inside text notes */
+.code-block,
+.ck-content pre,
+.note-content pre {
+    background-color: #161b22 !important;
+    border: 1px solid #30363d !important;
+    border-radius: 6px !important;
+    font-family: var(--monospace-font-family);
+    line-height: 1.55;
+    padding: .5rem .7rem !important;
+}
+.ck-content code,
+.note-content code {
+    background: rgba(240, 246, 252, 0.08);
+    border-radius: 4px;
+    padding: 0 .35rem;
+    font-family: var(--monospace-font-family);
+    color: #e6edf3;
+}
+
+/* ===== Tabs ===== */
+.tab-row-container,
+.tab-row-filler,
+.note-new-tab {
+    background-color: #161b22 !important;
+}
+.tab-row-widget .note-tab[active] .note-tab-wrapper {
+    background-color: #0d1117 !important;
+    color: #f0f6fc !important;
+}
+
+/* ===== Misc / Buttons / Dropdowns ===== */
+button.tree-floating-button {
+    border: 0 !important;
+    background-color: transparent !important;
+}
+button.tree-floating-button:hover {
+    background-color: #1b222d !important;
+}
+
+/* Primary actions: GitHub green, as in the original Typora-inspired theme.
+ * 0.108's Next theme styles all buttons through --cmd-button-*; add an explicit
+ * rule for the primary class so it still stands out. */
+#trilium-app button.btn.btn-primary {
+    background-color: #238636 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+}
+#trilium-app button.btn.btn-primary:hover {
+    background-color: #2ea043 !important;
+}
+
+/* ===== Scrollbars (global + panes) ===== */
+* {
+    scrollbar-color: rgba(240, 246, 252, .12) rgba(0, 0, 0, .05);
+    scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(240, 246, 252, 0.12);
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(240, 246, 252, 0.2);
+}
+/* ensure every scrollable pane uses dark scrollbars */
+#note-tree ::-webkit-scrollbar,
+#left-pane ::-webkit-scrollbar,
+#right-pane ::-webkit-scrollbar,
+#launcher-pane ::-webkit-scrollbar,
+.note-detail ::-webkit-scrollbar,
+.ck-content ::-webkit-scrollbar,
+.cm-scroller::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+#note-tree ::-webkit-scrollbar-thumb,
+#left-pane ::-webkit-scrollbar-thumb,
+#right-pane ::-webkit-scrollbar-thumb,
+#launcher-pane ::-webkit-scrollbar-thumb,
+.note-detail ::-webkit-scrollbar-thumb,
+.ck-content ::-webkit-scrollbar-thumb,
+.cm-scroller::-webkit-scrollbar-thumb {
+    background: rgba(240, 246, 252, 0.12);
+    border-radius: 5px;
+}
