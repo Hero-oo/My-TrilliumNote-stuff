@@ -33,3 +33,13 @@ TriliumNext 0.108.1 的前端脚本。挂到 **Script Launcher**（`~script` 关
 把 [`random-note.js`](random-note.js) 全文粘贴进原来的脚本笔记
 （`roaming note`，noteId `WllKACpdOrT7`）即可。原来的 Script Launcher 与
 `#run=frontendStartup` 都不用动。
+
+## 侧边启动栏按钮
+
+Script Launcher 位于 `_lbVisibleLaunchers` 下时就会显示在左侧启动栏。当前本地配置：
+
+- 标题：`随机一篇`
+- 标签：`#iconClass=bx bx-dice-5`（Boxicons 骰子图标，表示随机）
+
+要换图标只需改这个 `iconClass` 标签（例如 `bx bx-shuffle`）；不想要这个按钮，
+把启动栏里的「随机一篇」移除即可。
