@@ -90,6 +90,15 @@
 
     /* === Launcher pane === */
     --launcher-pane-text-color: #d6d2d2;
+    /* Slightly smaller than the Next default (24px) */
+    --launcher-pane-vert-size: 50px;
+    --launcher-pane-vert-icon-size: 20px;
+    --launcher-pane-vert-button-margin: 4px;
+    --launcher-pane-vert-button-gap: 2px;
+    --launcher-pane-horiz-size: 44px;
+    --launcher-pane-horiz-icon-size: 20px;
+    --launcher-pane-horiz-button-margin: 4px;
+    --launcher-pane-horiz-button-gap: 2px;
     --launcher-pane-vert-background-color: #12161b;
     --launcher-pane-vert-text-color: #d6d2d2;
     --launcher-pane-vert-button-hover-color: #ffffff;

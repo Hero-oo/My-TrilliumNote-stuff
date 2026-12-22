@@ -23,6 +23,8 @@
   `--monospace-font-family`，也去掉了 `.ck-content` 的 `font-size:16px !important`；
   字号与字体统一交给 Options → Appearance → Fonts
 - 允许代码块 / 行内代码使用配置里的等宽字体变量
+- 启动栏（左侧竖排图标）缩小：图标 24px → 20px、宽度 58px → 50px、边距 6→4、间距 3→2
+  （水平布局对应值也一起设置）
 
 ### 已知差异
 
