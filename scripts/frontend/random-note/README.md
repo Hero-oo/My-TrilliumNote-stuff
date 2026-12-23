@@ -1,7 +1,8 @@
 # 随机一篇（random-note）
 
-TriliumNext 0.108.1 的前端脚本。挂到 **Script Launcher**（`~script` 关系）或用
-`#run=frontendStartup` 开机自动跑；每次从符合条件的笔记里随机抽一篇并跳转过去。
+TriliumNext 0.108.1 的前端脚本。挂到 **Script Launcher**（`~script` 关系），
+**只在点击侧边栏按钮时运行**；每次从符合条件的笔记里随机抽一篇并跳转过去。
+不要在脚本笔记上加 `#run=frontendStartup`，否则每次打开 Trilium 都会自动抽一次。
 
 仓库里的脚本文件：[`random-note.js`](random-note.js)。
 
@@ -31,8 +32,8 @@ TriliumNext 0.108.1 的前端脚本。挂到 **Script Launcher**（`~script` 关
 ## 更新到 Trilium
 
 把 [`random-note.js`](random-note.js) 全文粘贴进原来的脚本笔记
-（`roaming note`，noteId `WllKACpdOrT7`）即可。原来的 Script Launcher 与
-`#run=frontendStartup` 都不用动。
+（`roaming note`，noteId `WllKACpdOrT7`）即可。原来的 Script Launcher（`~script`
+关系）不用动。**脚本笔记的 Owned Attributes 里不要保留 `run=frontendStartup`**。
 
 ## 侧边启动栏按钮
 
